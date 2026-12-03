@@ -63,3 +63,31 @@
     }
     Console.WriteLine("Maximální hodnota: " + maxValue + "  na pozici: " + positionOfMaxValue + ".");
     Console.WriteLine("Minimální hodnota: " + minValue + "  na pozici: " + positionOfMinValue + ".");
+
+   if (maxValue == 0)
+    {
+        Console.WriteLine($"Binární hodnota čísla ({maxValue}): 0");
+    }else if (maxValue < 0)
+    {
+        Console.WriteLine($"Číslo je záporné (nebudeme převádět) ({maxValue}):)");
+    }
+    else
+    {
+
+        int tempMaxValue = maxValue;
+        int[] remainders = new int[32];
+        int count = 0;
+
+        for (int i = 0; tempMaxValue > 0; i++)
+        {
+            remainders[i] = tempMaxValue % 2;
+            tempMaxValue /= 2;
+            count++;
+        }   
+
+        for (int i = count - 1; i >= 0; i--)
+        {
+            Console.Write(remainders[i]);
+        }
+
+    }
